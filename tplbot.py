@@ -255,9 +255,9 @@ async def on_ready():
 @bot.event
 async def on_message(message):
     global krysti_variable, ilepast
-    if message.author != 960975516779806730:
-        if message.author.bot or message.guild.id != 591215399245447178:
-            return
+
+    if message.author.bot:
+        return
 
     if message.guild == None:
         kanal = bot.get_channel(kanal_luzne)
@@ -265,6 +265,9 @@ async def on_message(message):
             await kanal.send(
                 f"{message.content}"
             )
+        return
+
+    if message.guild.id != 591215399245447178:
         return
 
     if message.channel.id == 1538268811537678426:                                                         #pułapka na boty (24h muta)
