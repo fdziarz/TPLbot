@@ -240,6 +240,8 @@ async def dodaj_punkty(member, punkty):
         json.dump(strajki, plik, ensure_ascii=False, indent=4)
 
 
+
+
 @bot.event
 async def on_ready():
     print(f"Bot {bot.user} działa")
@@ -253,8 +255,16 @@ async def on_ready():
 @bot.event
 async def on_message(message):
     global krysti_variable, ilepast
+    if message.author != 960975516779806730:
+        if message.author.bot or message.guild.id != 591215399245447178:
+            return
 
-    if message.author.bot or message.guild.id != 591215399245447178:
+    if message.guild == None:
+        kanal = bot.get_channel(kanal_luzne)
+        if kanal:
+            await kanal.send(
+                f"{message.content}"
+            )
         return
 
     if message.channel.id == 1538268811537678426:                                                         #pułapka na boty (24h muta)
