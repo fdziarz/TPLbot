@@ -181,6 +181,9 @@ xodpowiedzi = {
     '!otwieram': 'otwieram jebalnie',
     "!tplwiki": "https://terraria-pl-lore.fandom.com/pl/wiki/Terraria_PL_Lore_Wiki",
     'https://cdn.discordapp.com/attachments/591229124950097955/1541513360061898792/ezgif.com-gif-maker.gif': 'rel',
+    'https://klipy.com/gifs/limbus-company-lei-heng-1': 'nienawidzę mydła',
+    'https://cdn.discordapp.com/attachments/1133950552259170336/1497428882624741488/image0.gif': '165 cm',
+    'https://cdn.discordapp.com/attachments/1004807877912961167/1459520180966264955/attachment.gif': 'klasik mydło gif',
 }
 
 reakcje = {
@@ -276,7 +279,11 @@ async def on_message(message):
                     timedelta(hours=24),
                     reason=f"pułapka na boty"
                 )
-        print('dostał muta')
+        kanal = bot.get_channel(kanal_luzne)
+        if kanal:
+            await kanal.send(
+                f"{message.author} wpadł w pułapkę na boty"
+                    )
         return
 
     text = message.content.lower().strip()
@@ -428,6 +435,12 @@ async def on_message(message):
             else:
                 if punkty == 'mute':
                     await message.author.timeout(timedelta(hours=1), reason=f"spoczywaj w sikach")
+                    kanal = bot.get_channel(kanal_luzne)
+                    if kanal:
+                        await kanal.send(
+                            f"{message.author} dostał muta"
+                                )
+                            
     
         
         else:
@@ -447,6 +460,12 @@ async def on_message(message):
             else:
                 if punkty == 'mute':
                     await message.author.timeout(timedelta(hours=1), reason=f"spoczywaj w sikach")
+                    kanal = bot.get_channel(kanal_luzne)
+                    if kanal:
+                        await kanal.send(
+                            f"{message.author} dostał muta"
+                                )
+ 
 
         return
 
@@ -468,6 +487,11 @@ async def on_message(message):
                 else:
                     if punkty == 'mute':
                         await message.author.timeout(timedelta(hours=1), reason=f"spoczywaj w sikach")
+                        kanal = bot.get_channel(kanal_luzne)
+                        if kanal:
+                            await kanal.send(
+                                f"{message.author} dostał muta"
+                                    )
 
         else:
             for i in range(5):
@@ -487,6 +511,11 @@ async def on_message(message):
                 else:
                     if punkty == 'mute':
                         await message.author.timeout(timedelta(hours=1), reason=f"spoczywaj w sikach")
+                        kanal = bot.get_channel(kanal_luzne)
+                        if kanal:
+                            await kanal.send(
+                                f"{message.author} dostał muta"
+                                    )
 
         return
 
